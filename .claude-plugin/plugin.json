@@ -1,0 +1,10 @@
+{
+  "name": "nomusic",
+  "description": "Remove background music from a video and keep the speaker's voice. Local, free, no uploads. Sets up its own dependencies.",
+  "version": "1.0.0",
+  "author": { "name": "Yazeed Ibrahim Abanmi", "url": "https://github.com/axx-KSA" },
+  "homepage": "https://github.com/axx-KSA/claude-skill-nomusic",
+  "repository": "https://github.com/axx-KSA/claude-skill-nomusic",
+  "license": "MIT",
+  "keywords": ["video", "audio", "ffmpeg", "vocal-isolation", "remove-music"]
+}

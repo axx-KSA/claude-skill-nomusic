@@ -1,0 +1,12 @@
+{
+  "name": "axx-ksa-skills",
+  "description": "Claude Code skills by axx-KSA",
+  "owner": { "name": "Yazeed Ibrahim Abanmi" },
+  "plugins": [
+    {
+      "name": "nomusic",
+      "source": "./",
+      "description": "Remove background music from a video and keep the speaker's voice. Local, free, no uploads."
+    }
+  ]
+}
