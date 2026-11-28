@@ -34,13 +34,12 @@ If the user wants *all* audio removed (no voice to keep): `ffmpeg -i in.mp4 -c:v
 
 ## Steps
 1. Inspect: `ffprobe -show_entries stream=codec_type,codec_name,channels,duration in.mp4`.
-2. One-shot: `scripts/remove_music.sh in.mp4 out.mp4` (path relative to this skill folder) (Linux, macOS, Git Bash; it does Step 0's venv part itself). On Windows PowerShell without bash, run the manual commands below.
-3. Manual commands:
+2. Commands:
    - Extract: `ffmpeg -i in.mp4 -vn -c:a libmp3lame -q:a 2 audio.mp3`
    - Separate: `audio-separator audio.mp3 --model_filename UVR-MDX-NET-Voc_FT.onnx --output_dir sep --model_file_dir <models-dir>` → `*Vocals*.flac` and `*Instrumental*.flac`
    - Remux: `ffmpeg -i in.mp4 -i sep/<vocals>.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out.mp4`
-4. Verify: spectrogram (`ffmpeg -i vocals.flac -lavfi showspectrumpic=s=1000x300:legend=0 spec.png`). Speech should look like separate phrases with silence between. Compare RMS with the original.
-5. Deliver the file; say you cannot listen to it, so the user should check by ear.
+3. Verify: spectrogram (`ffmpeg -i vocals.flac -lavfi showspectrumpic=s=1000x300:legend=0 spec.png`). Speech should look like separate phrases with silence between. Compare RMS with the original.
+4. Deliver the file; say you cannot listen to it, so the user should check by ear.
 
 ## Gotchas
 - `ModuleNotFoundError: audioread` means it was not installed alongside `audio-separator`; install both.
