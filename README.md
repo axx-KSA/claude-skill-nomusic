@@ -28,12 +28,6 @@ Then just ask: "remove the music from this video, keep the voice". The skill can
 
 **Option B: copy the skill folder.** Copy `skills/nomusic/` to `~/.claude/skills/nomusic/` (all projects) or `.claude/skills/nomusic/` inside a project. Then run `/nomusic`.
 
-## Use without Claude
-```bash
-./skills/nomusic/scripts/remove_music.sh input.mp4 [output.mp4]
-```
-Needs `ffmpeg` and Python 3 already installed. It builds its own venv and downloads the model on first run.
-
 ## How it works
 1. Extract the audio with ffmpeg.
 2. Separate vocals from music with [`audio-separator`](https://github.com/nomadkaraoke/python-audio-separator) and the `UVR-MDX-NET-Voc_FT` model.
