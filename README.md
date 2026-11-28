@@ -19,12 +19,18 @@ What it cannot do for you:
 Expect the first run to take a few minutes (downloads). After that, processing takes roughly twice the length of the clip on a normal CPU. No GPU is needed.
 
 ## Install the skill
-1. Copy this folder to `~/.claude/skills/nomusic/` (all projects) or `.claude/skills/nomusic/` inside a project.
-2. In Claude Code, run `/nomusic` and give it a video, or just say "remove the music from this video, keep the voice".
+**Option A: as a Claude Code plugin (recommended).** In Claude Code run:
+```
+/plugin marketplace add axx-KSA/claude-skill-nomusic
+/plugin install nomusic@axx-ksa-skills
+```
+Then just ask: "remove the music from this video, keep the voice". The skill can also be called as `/nomusic:nomusic`.
+
+**Option B: copy the skill folder.** Copy `skills/nomusic/` to `~/.claude/skills/nomusic/` (all projects) or `.claude/skills/nomusic/` inside a project. Then run `/nomusic`.
 
 ## Use without Claude
 ```bash
-./scripts/remove_music.sh input.mp4 [output.mp4]
+./skills/nomusic/scripts/remove_music.sh input.mp4 [output.mp4]
 ```
 Needs `ffmpeg` and Python 3 already installed. It builds its own venv and downloads the model on first run.
 
